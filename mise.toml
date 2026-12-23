@@ -1,0 +1,30 @@
+[settings]
+lockfile = true
+
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+goreleaser = "2.20.7"
+"go:github.com/mpyw/declscope/cmd/declscope" = "v0.28.0"
+"go:golang.org/x/vuln/cmd/govulncheck" = "v1.11.0"
+
+[tasks.test]
+run = ["go test ./...", "go vet ./..."]
+
+[tasks.lint]
+run = ["golangci-lint run ./...", "declscope ./..."]
+
+[tasks.vuln]
+run = "govulncheck ./..."
+
+[tasks.check]
+run = [{ task = "test" }, { task = "lint" }, { task = "vuln" }]
+
+[tasks.fmt]
+run = "golangci-lint fmt ./..."
+
+[tasks.build]
+run = "goreleaser build --snapshot --clean --skip=before"
+
+[tasks.snapshot]
+run = "goreleaser release --snapshot --clean --skip=before"
