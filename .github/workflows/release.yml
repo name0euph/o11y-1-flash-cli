@@ -20,7 +20,9 @@ jobs:
       - uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.12.15
+
       - run: mise run test
+
       - run: mise exec -- goreleaser release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
