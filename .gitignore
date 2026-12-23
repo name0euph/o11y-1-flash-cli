@@ -2,3 +2,5 @@
 /o11y.exe
 /o11y-1-flash-cli
 /o11y-1-flash-cli.exe
+# Added by goreleaser init:
+dist/

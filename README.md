@@ -13,6 +13,6 @@ go run . --help
 ## ビルド
 
 ```powershell
-go build -o o11y.exe .
-.\o11y.exe --help
+go build -o o11y-1-flash-cli.exe .
+.\o11y-1-flash-cli.exe --help
 ```
