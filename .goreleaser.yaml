@@ -1,0 +1,14 @@
+version: 2
+
+builds:
+  - binary: o11y
+    goos: [windows]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+
+archives:
+  - formats: [zip]
+    name_template: 'o11y_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
+
+checksum:
+  disable: true
