@@ -31,4 +31,4 @@ make check  # テスト、go vet、lint、脆弱性検査
 - `make fmt` は gofmt と goimports で Go ファイルを整形し、import を整理します。
 - `make vuln` は govulncheck を実行します。`https://vuln.go.dev` への接続が必要です。
 
-GitHub Actions でもプルリクエストと main への push 時に同じ手順を実行します。
+GitHub Actions の CI は `main` 宛てのプルリクエストでのみ実行されます。
